@@ -103,9 +103,7 @@ class Item(BaseObject):
         :type name:
             `unicode`
         """
-        data = {
-            'name': name,
-        }
+        data = {'name': name}
         return self.update_info(data)
 
     def get(self, fields=None, etag=None):
