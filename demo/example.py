@@ -261,30 +261,8 @@ def run_metadata_example(client):
 
 
 def run_examples(oauth):
-
-    client = Client(oauth)
-
-    run_user_example(client)
-    run_folder_examples(client)
-    run_collab_examples(client)
-    rename_folder(client)
-    get_folder_shared_link(client)
-    upload_file(client)
-    rename_file(client)
-    update_file(client)
-    search_files(client)
-    copy_item(client)
-    move_item(client)
-    get_events(client)
-    get_latest_stream_position(client)
-    # long_poll(client)
-
-    # Enterprise accounts only
-    run_groups_example(client)
-    run_metadata_example(client)
-
-    # Premium Apps only
-    upload_accelerator(client)
+    """TODO: Implement this function"""
+    pass
 
 
 def main():

@@ -245,5 +245,14 @@ class Item(BaseObject):
             `bool`
         :raises: :class:`BoxAPIException` if the specified etag doesn't match the latest version of the item.
         """
+        url = self.get_url()
         headers = {'If-Match': etag} if etag is not None else None
-        return super(Item, self).delete(params, headers)
+    
+        self._session.delete(
+            url=url,
+            params=params,
+            headers=headers,
+            expect_json_response=False
+        )
+    
+        return True
