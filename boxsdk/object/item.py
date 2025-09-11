@@ -103,10 +103,8 @@ class Item(BaseObject):
         :type name:
             `unicode`
         """
-        data = {
-            'name': name,
-        }
-        return self.update_info(data)
+        """TODO: Implement this function"""
+        pass
 
     def get(self, fields=None, etag=None):
         """Base class override.
