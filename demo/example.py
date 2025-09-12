@@ -186,7 +186,10 @@ def get_latest_stream_position(client):
 
 
 def long_poll(client):
-    print(client.events().long_poll())
+    """TODO: Implement this function"""
+    stream_position = client.events().get_latest_stream_position()
+    events = client.events().long_poll(stream_position=stream_position)
+    print("Long poll events:", events)
 
 
 def _delete_leftover_group(existing_groups, group_name):
