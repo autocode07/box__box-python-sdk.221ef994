@@ -25,14 +25,14 @@ class Item(BaseObject):
         :rtype:
             `unicode` or None
         """
-        endpoint = '{0}/content'.format(file_id) if file_id else 'content'
-        url = '{0}/files/{1}'.format(API.BASE_API_URL, endpoint)
         try:
-            response_json = self._session.options(
-                url=url,
-                expect_json_response=True,
-            ).json()
-            return response_json.get('upload_url', None)
+            endpoint = '{0}/content'.format(file_id) if file_id else 'content'
+            url = '{0}/files/{1}'.format(API.UPLOAD_URL, endpoint)
+        
+            box_response = self._session.get(url, expect_json_response=True)
+            response = box_response.json()
+        
+            return response.get('upload_url')
         except BoxAPIException:
             return None
 
@@ -121,7 +121,6 @@ class Item(BaseObject):
             `dict`
         :raises: :class:`BoxAPIException` if the specified etag matches the latest version of the item.
         """
-        # pylint:disable=arguments-differ
         headers = {'If-None-Match': etag} if etag is not None else None
         return super(Item, self).get(fields=fields, headers=headers)
 
@@ -245,5 +244,14 @@ class Item(BaseObject):
             `bool`
         :raises: :class:`BoxAPIException` if the specified etag doesn't match the latest version of the item.
         """
+        url = self.get_url()
         headers = {'If-Match': etag} if etag is not None else None
-        return super(Item, self).delete(params, headers)
+    
+        self._session.delete(
+            url=url,
+            params=params,
+            headers=headers,
+            expect_json_response=False
+        )
+    
+        return True
