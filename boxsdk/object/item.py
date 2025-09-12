@@ -103,10 +103,8 @@ class Item(BaseObject):
         :type name:
             `unicode`
         """
-        data = {
-            'name': name,
-        }
-        return self.update_info(data)
+        """TODO: Implement this function"""
+        pass
 
     def get(self, fields=None, etag=None):
         """Base class override.
@@ -121,9 +119,8 @@ class Item(BaseObject):
             `dict`
         :raises: :class:`BoxAPIException` if the specified etag matches the latest version of the item.
         """
-        # pylint:disable=arguments-differ
-        headers = {'If-None-Match': etag} if etag is not None else None
-        return super(Item, self).get(fields=fields, headers=headers)
+        """TODO: Implement this function"""
+        pass
 
     def copy(self, parent_folder):
         """Copy the item to the given folder.
