@@ -83,7 +83,8 @@ class _Collaborator(object):
         :rtype:
             `unicode`
         """
-        return self._type
+        """TODO: Implement this function"""
+        pass
 
 
 class Folder(Item):
