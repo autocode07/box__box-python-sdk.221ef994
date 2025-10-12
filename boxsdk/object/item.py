@@ -121,7 +121,6 @@ class Item(BaseObject):
             `dict`
         :raises: :class:`BoxAPIException` if the specified etag matches the latest version of the item.
         """
-        # pylint:disable=arguments-differ
         headers = {'If-None-Match': etag} if etag is not None else None
         return super(Item, self).get(fields=fields, headers=headers)
 
