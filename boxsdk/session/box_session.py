@@ -39,6 +39,7 @@ class BoxResponse(object):
         return self._network_response.ok
 
     @property
+    @property
     def status_code(self):
         """Return the HTTP status code of the response.
 
