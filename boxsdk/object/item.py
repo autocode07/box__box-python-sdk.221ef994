@@ -90,9 +90,15 @@ class Item(BaseObject):
         :rtype:
             :class:`BaseObject`
         """
-        # pylint:disable=arguments-differ
         headers = {'If-Match': etag} if etag is not None else None
-        return super(Item, self).update_info(data, headers=headers)
+        url = self.get_url()
+        box_response = self._session.put(url, data=json.dumps(data), headers=headers)
+        response = box_response.json()
+        return self.__class__(
+            session=self._session,
+            object_id=response['id'],
+            response_object=response,
+        )
 
     def rename(self, name):
         """
