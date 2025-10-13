@@ -25,14 +25,21 @@ class Item(BaseObject):
         :rtype:
             `unicode` or None
         """
-        endpoint = '{0}/content'.format(file_id) if file_id else 'content'
-        url = '{0}/files/{1}'.format(API.BASE_API_URL, endpoint)
         try:
-            response_json = self._session.options(
+            endpoint = '{0}/content'.format(file_id) if file_id else 'content'
+            url = '{0}/files/{1}'.format(API.BASE_API_URL, endpoint)
+        
+            box_response = self._session.options(
                 url=url,
-                expect_json_response=True,
-            ).json()
-            return response_json.get('upload_url', None)
+                expect_json_response=False,
+            )
+        
+            # Check if the response has the accelerator upload URL in headers
+            upload_url = box_response.headers.get('upload_url')
+            if upload_url:
+                return upload_url
+            
+            return None
         except BoxAPIException:
             return None
 
